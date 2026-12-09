@@ -8,7 +8,7 @@ async def get_spm_msg() -> tuple[discord.Embed, discord.ui.View]:
     embed = discord.Embed(
         title="Anti-spam channel",
         description=(
-            "This channel is used to catch spam bots.\nwhoever send any message here will get a softban."
+            "This channel is used to catch spam bots.\nwhoever send any message here will be punish.\n\nnote: this message is removable. the bot will still works after that."
         ),
         color=discord.Color.red(),     # colour of the left bar; remove for none
     )
@@ -16,7 +16,7 @@ async def get_spm_msg() -> tuple[discord.Embed, discord.ui.View]:
     return embed, view
 
 async def csch(interaction : discord.interactions, cache : dict) -> dict:
-    fromWhere = "/asby/csch.py/ping()"
+    fromWhere = "/asby/csch.py/csch()"
 
     guild = interaction.guild
 
@@ -31,10 +31,7 @@ async def csch(interaction : discord.interactions, cache : dict) -> dict:
     
     if not cache.get(guild.id,None) :
         await asbyDb.add_chId(guildId=guild.id, chIds=chId)
-        cache[guild.id] = {
-            "chIds" : {chId},
-            "minRooms" : 1
-        }
+        cache[guild.id] = await asbyDb.get_spam_room(guild.id)
     else :
         await asbyDb.add_chId(guildId=guild.id, chIds=chId, minRooms=cache[guild.id]["minRooms"] )
         cache[guild.id]["chIds"].add(chId)

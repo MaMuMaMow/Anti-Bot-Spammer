@@ -37,7 +37,6 @@ async def is_spam(message: discord.Message,settings : dict, susDict : dict[tuple
         in_progress.add(member.id)
 
         try:
-            await delete_msg(guild=guild,userId=message.author.id,setting=settings[guild.id],bot=bot,msgCache=msgCache)
 
             try:
                 await member.send(f"You were {punishDict[setting["punishment"]]} from **{guild.name}** for typing in the spam channel.")
@@ -47,6 +46,7 @@ async def is_spam(message: discord.Message,settings : dict, susDict : dict[tuple
             await apply_punishment(punishment=setting["punishment"],guild=guild,
                                    member=member,timeout=setting["timeoutDuration"])
             susDict.pop(susKey,"")
+            await delete_msg(guild=guild,userId=message.author.id,setting=settings[guild.id],bot=bot,msgCache=msgCache)
 
         except discord.Forbidden:
             log(msg=f"Missing permission to punish {member} in {guild}", evn=3, act=0, fromWhere=fromWhere)

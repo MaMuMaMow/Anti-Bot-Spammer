@@ -10,6 +10,7 @@ from logger.logger import log
 import asby.onReady
 import asby.ping
 import asby.csch
+import asby.ssch
 import asby.delroom
 import asby.msgCache
 from asby.spmBot import is_spam
@@ -65,6 +66,15 @@ async def ping(interaction: discord.Interaction):
 @tree.command(name='csch',description="create a chat for trap a bot-spammer")
 async def csch(interaction: discord.Interaction):
     await asby.csch.csch(interaction=interaction,cache=settingsCache)
+
+#set spam channel
+@has_permissions(administrator=True)
+@app_commands.guild_only()
+@app_commands.default_permissions(manage_channels=True)   # Discord hides it from non-admins
+@app_commands.checks.bot_has_permissions(manage_channels=True)
+@tree.command(name='ssch',description="set the current channel to spam-channel")
+async def ssch(interaction: discord.Interaction):
+    await asby.ssch.ssch(interaction=interaction,cache=settingsCache)
 
 #cancle the punishments
 @has_permissions(administrator=True)
