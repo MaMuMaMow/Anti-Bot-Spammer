@@ -45,12 +45,25 @@ async def on_ready():
     if not bot.readyDone :
         bot.readyDone = True
         if await asby.onReady.setup(client=client, tree=tree, cache=settingsCache):
+            await client.close()
             sys.exit(1)
+
+        try :
+            clear_msg_cache.start()
+        except Exception as e:
+            log(msg=f"cannot run clear_msg_cache(), the cache will grow none stop. Terminating",evn=3,act=-1,fromWhere="/main.py/on_ready()")
 
 @tasks.loop(minutes=5)
 async def clear_msg_cache():
     await asby.msgCache.clear_msg_cahce(msgCache=msgCache, settingsCache=settingsCache)
-    print(msgCache)
+    try :
+        log(msg=f"clear cache. current cache size : {len(msgCache)}",evn=1,act=-1,fromWhere="/main.py/clear_msg_cache()")
+        print(msgCache)
+    except :
+        log(msg=f"cannot clear the cache",evn=3,act=-1,fromWhere="/main.py/clear_msg_cache()")
+        await client.close()
+        sys.exit(1)
+        
     
 #---------------------------------
 @has_permissions(administrator=True)
@@ -134,17 +147,20 @@ async def on_guild_channel_delete(channel):
 @client.event
 async def on_message(message: discord.Message):
     # Ignore bots (including this one) and DMs (no guild -> no guild.id)
-    if message.author.id == client.user.id:
+    if message.author.id == client.user.id or not message.guild:
         return
 
     susKey = (message.guild.id,message.author.id)
     if len(susDict.get(susKey,[])) >= settingsCache[message.guild.id]["minRooms"] :
-        await message.delete()
-        msg = """
-        You have been flagged as a spam bot and every message you send will constantly get delete
-        To remove this status, use the command /acquit on yourself.
-        """
-        await message.author.send(msg)
+        try :
+            await message.delete()
+            msg = """
+            You have been flagged as a spam bot and every message you send will constantly get delete
+            To remove this status, use the command /acquit on yourself or inform an admin in the guild to do it for you.
+            """
+            await message.author.send(msg)
+        except :
+            pass
         return
 
     await asby.msgCache.update_msg_cache(msgCache=msgCache, settingsCache=settingsCache, msg=message)

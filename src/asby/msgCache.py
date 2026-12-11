@@ -20,11 +20,11 @@ async def clear_msg_cahce(msgCache : OrderedDict[tuple[int,int], deque[userMsg]]
         key = (userId,guildId)
         dq = msgCache[(userId,guildId)]
         
-        while (len(dq) > 0) and (dq[0].time - t > settingsCache[guildId]["msgCachingDuration"]) :
+        while (len(dq) > 0) and (t-dq[0].time > settingsCache[guildId]["msgCacheDuration"]) :
             dq.popleft()
 
         if len(dq) == 0 :
-            msgCache[key].pop()
+            msgCache.pop(key,"")
         else :
             msgCache[key]=dq
 

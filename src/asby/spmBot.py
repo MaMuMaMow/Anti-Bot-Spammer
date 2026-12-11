@@ -46,11 +46,15 @@ async def is_spam(message: discord.Message,settings : dict, susDict : dict[tuple
             await apply_punishment(punishment=setting["punishment"],guild=guild,
                                    member=member,timeout=setting["timeoutDuration"])
             susDict.pop(susKey,"")
-            await delete_msg(guild=guild,userId=message.author.id,setting=settings[guild.id],bot=bot,msgCache=msgCache)
 
         except discord.Forbidden:
-            log(msg=f"Missing permission to punish {member} in {guild}", evn=3, act=0, fromWhere=fromWhere)
+            log(msg=f"Missing permission to punish {member} in {guild}", evn=3, act=2, fromWhere=fromWhere)
         except discord.HTTPException as e:
-            log(msg=f"Failed to punish {member}: {e}", evn=3, act=0, fromWhere=fromWhere)
+            log(msg=f"Failed to punish {member}: {e}", evn=3, act=2, fromWhere=fromWhere)
         finally:
             in_progress.discard(member.id)
+
+        try :
+            await delete_msg(guild=guild,userId=message.author.id,setting=settings[guild.id],bot=bot,msgCache=msgCache)
+        except Exception as e :
+            log(msg=f"cant delete spammers messages : {e}", evn=3, act=2, fromWhere=fromWhere)
