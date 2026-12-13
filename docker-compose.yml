@@ -9,7 +9,7 @@ services:
       MAX_MSG_CACHE : 10000
     depends_on:
       db:
-        condition: service_healthy   # wait until Postgres is actually ready
+        condition: service_healthy
     restart: unless-stopped
 
   db:
@@ -26,9 +26,9 @@ services:
       timeout: 5s
       retries: 10
     restart: unless-stopped
-    # Uncomment to connect from your PC with a GUI tool (DBeaver, pgAdmin) on localhost:5432
-    # ports:
-    #   - "5432:5432"
+
 
 volumes:
   pgdata:
+
+  
