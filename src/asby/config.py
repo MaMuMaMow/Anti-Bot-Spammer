@@ -153,7 +153,6 @@ class AdvancedModal(SafeModal, title="Advanced settings"):
 
         await asbyDb.update_setting(data=data,guildId=interaction.guild.id)
         await interaction.response.send_message("Advanced settings saved.", ephemeral=True)
-        print(self.cache)
 # --------------------------------------------------------------------------
 # Panel (two buttons, one per modal)
 # --------------------------------------------------------------------------

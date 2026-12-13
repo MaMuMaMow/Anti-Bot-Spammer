@@ -35,10 +35,7 @@ async def csch(interaction : discord.interactions, cache : dict) -> dict:
     else :
         await asbyDb.add_chId(guildId=guild.id, chIds=chId, minRooms=cache[guild.id]["minRooms"] )
         cache[guild.id]["chIds"].add(chId)
-    
-    d = await asbyDb.get_all_spam_rooms()
-    print(d)
-    
+        
     log(msg=f"/csch by user : {user}, ch : {chId}, server :{guild}", 
         evn=0,act=1, fromWhere=fromWhere)
     log(msg=f"created ch {ch.id} (#{interaction.channel}) in server {interaction.guild}",

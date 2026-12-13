@@ -38,10 +38,8 @@ async def setup(tree : app_commands.CommandTree, client : discord.Client, cache 
     log(msg=f"calling /db/asbyDb.py/get_all_spam_rooms()", evn=0,act=6, fromWhere=fromWhere)
     cache.clear()
     cache.update(await asbyDb.get_all_spam_rooms())
-    print(cache)
     log(msg=f"calling /asby/onReady.py/on_ready()", evn=0,act=6, fromWhere=fromWhere)
     await clear_data(client=client, cache=cache)
-    print(cache)
 
     #------- synce commands ----
     log(msg=f"We have logged in as {client.user}", evn=1, fromWhere=fromWhere)

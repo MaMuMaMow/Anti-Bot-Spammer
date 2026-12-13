@@ -7,7 +7,6 @@ async def acquit(interaction : discord.Interaction, userId : int, susDict : dict
     log(msg=f"user {interaction.user} user /acquit for user {userId} in {interaction.guild}",
         evn=1,act=-1,fromWhere=fromWhere )
 
-    print(susDict)
     susDict.pop((interaction.guild_id, userId),"")
 
     res = ""

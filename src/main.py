@@ -58,7 +58,6 @@ async def clear_msg_cache():
     await asby.msgCache.clear_msg_cahce(msgCache=msgCache, settingsCache=settingsCache)
     try :
         log(msg=f"clear cache. current cache size : {len(msgCache)}",evn=1,act=-1,fromWhere="/main.py/clear_msg_cache()")
-        print(msgCache)
     except :
         log(msg=f"cannot clear the cache",evn=3,act=-1,fromWhere="/main.py/clear_msg_cache()")
         await client.close()
@@ -121,7 +120,6 @@ async def config(interaction: discord.Interaction):
     await interaction.response.send_message(
         "edit bot config", view=SettingsPanel(setting=settingsCache), ephemeral=True
     )
-    print(settingsCache)
 
 
 @tree.error
@@ -164,7 +162,6 @@ async def on_message(message: discord.Message):
         return
 
     await asby.msgCache.update_msg_cache(msgCache=msgCache, settingsCache=settingsCache, msg=message)
-    print(msgCache)
     await is_spam(message=message,settings=settingsCache,susDict=susDict,bot=client,msgCache=msgCache)
 
 
