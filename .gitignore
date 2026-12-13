@@ -1,7 +1,7 @@
-plan.txt
-test.py
-test.cpp
-token.txt
-*.exe
 .vscode
 __pycache__
+test.*
+test
+poc
+.env
+token.txt
